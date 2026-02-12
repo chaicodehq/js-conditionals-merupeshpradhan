@@ -23,4 +23,21 @@
  */
 export function getTrafficAction(color) {
   // Your code here
+
+  let action;
+
+  if (color==="GREEN" || color==="Green" || color==="green") {
+    action = "GO";
+  } else if (color==="YELLOW" || color==="Yellow" || color==="yellow") {
+    action = "SLOW DOWN";
+  } else if (color==="RED" || color==="Red" || color==="red") {
+    action = "STOP";
+  } else if (color==="FLASHING RED" || color==="Flashing red" || color==="flashing red") {
+    action = "STOP AND PROCEED WITH CAUTION";
+  } else {
+    action = "INVALID SIGNAL";
+  }
+
+  return action
 }
+

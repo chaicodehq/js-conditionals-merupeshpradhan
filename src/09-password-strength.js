@@ -27,4 +27,30 @@
  */
 export function checkPasswordStrength(password) {
   // Your code here
+  if (typeof password !== "string" || password.length === 0) {
+    return "weak";
+  }
+
+  let count = 0;
+
+  //length
+  if (password.length >= 8) count++;
+
+  //uppercase letter
+  if (/[A-Z]/.test(password)) count++;
+
+  //lowercase letter
+  if (/[a-z]/.test(password)) count++;
+
+  // number
+  if (/[0-9]/.test(password)) count++;
+
+  //special character
+  if (/[!@#$%^&*()_+\-=\[\]{}|;:,.<>?]/.test(password)) count++;
+
+  // strength based on criteria met
+  if (count <= 1) return "weak";
+  if (count <= 3) return "medium";
+  if (count === 4) return "strong";
+  return "very strong";
 }

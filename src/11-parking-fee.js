@@ -34,4 +34,46 @@
  */
 export function calculateParkingFee(hours, vehicleType) {
   // Your code here
+   // invalid input
+  if (hours <= 0) {
+    return -1;
+  }
+
+  // round up partial hours
+  const totalHours = Math.ceil(hours);
+
+  let firstHourRate;
+  let additionalRate;
+  let dailyMax;
+
+  // set rates based on vehicle type
+  if (vehicleType === "car") {
+    firstHourRate = 5;
+    additionalRate = 3;
+    dailyMax = 30;
+  } else if (vehicleType === "motorcycle") {
+    firstHourRate = 3;
+    additionalRate = 2;
+    dailyMax = 18;
+  } else if (vehicleType === "bus") {
+    firstHourRate = 10;
+    additionalRate = 7;
+    dailyMax = 60;
+  } else {
+    return -1; // invalid vehicle type
+  }
+
+  // calculate fee
+  let fee = firstHourRate;
+
+  if (totalHours > 1) {
+    fee += (totalHours - 1) * additionalRate;
+  }
+
+  // apply daily maximum
+  if (fee > dailyMax) {
+    fee = dailyMax;
+  }
+
+  return fee;
 }

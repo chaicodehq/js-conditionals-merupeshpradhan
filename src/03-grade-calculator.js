@@ -26,4 +26,29 @@
  */
 export function calculateGrade(score, hasExtraCredit) {
   // Your code here
+  if (score < 0 || score > 100) {
+    return "INVALID";
+  }
+
+  // Apply Extra credit
+  let finalScore = score;
+  if (hasExtraCredit) {
+    finalScore += 5;
+    if (finalScore > 100) {
+      finalScore = 100;
+    }
+  }
+
+  if (finalScore >= 90) {
+    return "A";
+  } else if (finalScore >= 80) {
+    return "B";
+  } else if (finalScore >= 70) {
+    return "C";
+  } else if (finalScore >= 60) {
+    return "D";
+  } else {
+    return "F";
+  }
 }
+
